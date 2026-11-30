@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>APEXBET</title>
+<style>
+:root{--bg:#090909;--surface:#121212;--border:#2a2a2a;--red:#c51d35;--gold:#b99a59;--text:#f2f0ed;--muted:#96918d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% -15%,rgba(197,29,53,.18),transparent 42%),var(--bg);font-family:Inter,Arial,sans-serif}
+button{font:inherit;cursor:pointer}.page{width:min(1180px,calc(100% - 40px));margin:auto}
+.header{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:13px;letter-spacing:2px;font-weight:800}.brand-symbol{width:35px;height:35px;border:1px solid var(--gold);border-radius:9px;transform:rotate(45deg)}
+nav{display:flex;gap:5px}.nav-item{color:#aaa;background:transparent;border:0;padding:11px 13px;border-radius:7px;font-size:12px}.nav-item.active{color:white;background:rgba(197,29,53,.16);box-shadow:inset 0 -2px var(--red)}
+#session-label{font-size:11px;color:var(--gold)}.view{padding:27px 0}.hidden{display:none!important}
+.hero{display:grid;grid-template-columns:1.55fr .8fr;gap:18px;margin-bottom:22px}.hero-main,.hero-side,.panel,.game-card{border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#191919,#101010);padding:24px}
+.hero-main{min-height:220px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,rgba(8,8,8,.98),rgba(8,8,8,.65)),radial-gradient(circle at 82% 50%,rgba(197,29,53,.27),transparent 36%),#151515}
+.eyebrow,.section-title small{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:700}.hero h1,.section-title h1{font-size:clamp(27px,4vw,39px);margin:12px 0 10px}.hero p,.panel p,.game-card p,.section-title p{color:var(--muted);font-size:13px;line-height:1.6}
+.hero-side{display:flex;flex-direction:column;justify-content:space-between;gap:12px}.hero-side strong{font-size:28px}.primary,.secondary{border:0;border-radius:6px;padding:11px 18px;font-size:11px;font-weight:700}.primary{background:var(--red);color:white}.secondary{background:#242424;color:#eee;border:1px solid #393939}
+.section-title{margin-bottom:17px}.section-title h1{margin-bottom:5px}.games{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.game-card{background:var(--surface)}.game-art{height:130px;border-radius:9px;background:radial-gradient(circle,#3b1820,#111 70%);display:grid;place-items:center;color:var(--gold);font-size:58px}.cards-art{letter-spacing:10px}
+.result{margin-top:13px;padding:12px;background:#202020;border-radius:7px;color:var(--gold);font-size:12px;min-height:40px}.cards{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.playing-card{padding:12px 15px;background:#eee;color:#171717;border-radius:7px;font-size:20px;font-weight:800}.playing-card.red{color:#b71932}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.auth-grid .panel{margin:0}label{display:block;color:#ccc;font-size:12px;margin:13px 0}input{display:block;width:100%;margin-top:7px;padding:12px;background:#090909;border:1px solid #393939;border-radius:6px;color:white;outline-color:var(--gold)}.message{min-height:18px;color:#e4b7be;font-size:12px}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:25px;padding:17px 0 25px;color:#777;font-size:9px}footer span{color:var(--gold)}
+@media(max-width:700px){.page{width:calc(100% - 26px)}.header{min-height:70px;flex-wrap:wrap;padding:10px 0}.brand b{display:none}.nav-item{padding:9px 8px;font-size:10px}.hero,.games,.auth-grid{grid-template-columns:1fr}.view{padding-top:19px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="header"><div class="brand"><span class="brand-symbol" aria-hidden="true"></span><b>APEXBET</b></div>
+<nav aria-label="Navegação"><button class="nav-item active" data-page="home">Início</button><button class="nav-item" data-page="games">Jogos</button><button class="nav-item" data-page="account">Conta</button></nav><div id="session-label">Visitante</div></header>
+<main>
+<section id="home" class="view">
+<div class="hero"><div class="hero-main"><div class="eyebrow">BEM-VINDO À</div><h1>APEXBET</h1><p class="hero-copy">Aqui iremos mudar sua vida!</p><button class="primary" id="bapostar">Apostar</button></div>
+<aside class="hero-side"><div><b>Saldo</b><div class="eyebrow">CONTA</div></div><strong id="home-user">Visitante</strong><span class="muted">Entre na sua conta para ver suas informações.</span><button class="secondary" id="home-account">Acessar conta</button></aside></div>
+<div class="panel"><h2>Bem-vindo à APEXBET</h2><p>Explore os minijogos recreativos disponíveis.</p></div>
+</section>
+<section id="games" class="view hidden"><div class="section-title"><small>ÁREA DE ENTRETENIMENTO</small><h1>Jogos</h1><p>Minijogos recreativos, sem apostas, compras ou prêmios.</p></div>
+<div class="games">
+<article class="game-card"><div class="game-art">◉</div><h2>Jogo do Pato</h2><p>Gire a roleta e descubra uma cor aleatória.</p><button class="primary" id="spin">Girar roleta</button><div class="result" id="roulette-result">Aguardando giro</div></article>
+<article class="game-card"><div class="game-art cards-art">♠ ♥</div><h2>Jogo da Caveira</h2><p>Cartas inspiradas no Blackjack. Tente chegar perto de 21 sem ultrapassar.</p><button class="primary" id="deal">Distribuir cartas</button><div class="cards" id="cards"></div><div class="result" id="cards-result">Pronto para jogar</div><button class="secondary hidden" id="hit">Pedir carta</button> <button class="secondary hidden" id="stand">Parar</button></article>
+</div></section>
+<section id="account" class="view hidden"><div class="section-title"><small>ÁREA PESSOAL</small><h1>Conta</h1></div>
+<div id="auth-panel" class="auth-grid">
+<form id="login-form" class="panel"><h2>Entrar</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><button class="primary">Entrar</button><p class="message" id="login-message"></p></form>
+<form id="signup-form" class="panel"><h2>Criar conta</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="primary">Cadastrar</button><p class="message" id="signup-message"></p><small style="color:#888">Use um nome exclusivo. A senha deve ter ao menos 8 caracteres.</small></form></div>
+<div id="profile-panel" class="panel hidden"><h2>Informações da conta</h2><p>Nome de usuário: <b id="profile-username"></b></p><p>ID da conta: <b id="profile-id"></b></p><button class="secondary" id="logout">Sair da conta</button></div>
+</section>
+</main><footer><span>Site oficial da APEXBET</span><span>Surn Morvek</span></footer>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Configuração do projeto Firebase APEXBET.
+const firebaseConfig = {
+  apiKey: "AIzaSyByYIT4awnXTgIhlB-xDQF7FMzhS1Qt79Y",
+  authDomain: "apexbet-34128.firebaseapp.com",
+  projectId: "apexbet-34128",
+  storageBucket: "apexbet-34128.firebasestorage.app",
+  messagingSenderId: "425837849319",
+  appId: "1:425837849319:web:b6c496c28f1b41b30fd042",
+  measurementId: "G-VYSN1YGLZT"
+};
+const configured = true;
+let auth=null,db=null;
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);}
+const $=s=>document.querySelector(s);
+function showPage(page){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==page));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$("#bapostar").onclick=()=>showPage("games");$("#home-account").onclick=()=>showPage("account");
+const internalEmail=username=>username.toLowerCase()+"@login.apexbet.invalid";
+function usernameOk(u){return /^[a-z0-9_]{3,24}$/.test(u);}
+function errorText(e){const code=e?.code||"";if(code.includes("email-already-in-use"))return"Esse nome de usuário já está em uso.";if(code.includes("invalid-credential")||code.includes("user-not-found")||code.includes("wrong-password"))return"Nome de usuário ou senha incorretos.";if(code.includes("weak-password"))return"A senha deve ter pelo menos 8 caracteres.";if(code.includes("operation-not-allowed"))return"Ative o método E-mail/senha no Firebase Authentication.";if(code.includes("auth/network-request-failed"))return"Falha de conexão. Verifique sua internet.";return e?.message||"Ocorreu um erro. Verifique a configuração do Firebase.";}
+$("#signup-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),pw=f.get("password"),m=$("#signup-message");if(!configured){m.textContent="Configure primeiro o Firebase no código.";return;}if(!usernameOk(u)){m.textContent="Use 3 a 24 caracteres: letras minúsculas, números ou _.";return;}m.textContent="Criando conta...";let cred=null;try{cred=await createUserWithEmailAndPassword(auth,internalEmail(u),pw);await runTransaction(db,async tx=>{const ref=doc(db,"usernames",u);const snap=await tx.get(ref);if(snap.exists())throw new Error("Esse nome de usuário já está em uso.");tx.set(ref,{uid:cred.user.uid,username:u,createdAt:serverTimestamp()});tx.set(doc(db,"users",cred.user.uid),{username:u,createdAt:serverTimestamp()});});m.textContent="Conta criada com sucesso.";e.currentTarget.reset();}catch(err){if(cred?.user){try{await cred.user.delete();}catch(_){}}m.textContent=errorText(err);}});
+$("#login-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),m=$("#login-message");if(!configured){m.textContent="Configure primeiro o Firebase no código.";return;}if(!usernameOk(u)){m.textContent="Confira o nome de usuário.";return;}m.textContent="Verificando...";try{await signInWithEmailAndPassword(auth,internalEmail(u),f.get("password"));m.textContent="";}catch(err){m.textContent=errorText(err);}});
+if(auth) onAuthStateChanged(auth,async user=>{if(!user){$("#auth-panel").classList.remove("hidden");$("#profile-panel").classList.add("hidden");$("#session-label").textContent="Visitante";$("#home-user").textContent="Visitante";return;}try{const snap=await getDoc(doc(db,"users",user.uid));const profile=snap.data()||{};$("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#profile-username").textContent=profile.username||"Usuário";$("#profile-id").textContent=user.uid;$("#session-label").textContent=profile.username||"Conta";$("#home-user").textContent=profile.username||"Conta";}catch(e){console.error(e);}});
+$("#logout").onclick=()=>auth&&signOut(auth);
+let turns=0;$("#spin").onclick=()=>{const c=Math.random()<.5?"VERMELHO":"PRETO";turns++;$("#roulette-result").textContent=`Resultado ${turns}: ${c}`;};
+let hand=[],playing=false;const card=()=>{const n=Math.floor(Math.random()*13)+1,s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];return{n,s,label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n};};const val=c=>c.n===1?11:Math.min(c.n,10);const total=()=>{let t=hand.reduce((a,c)=>a+val(c),0),aces=hand.filter(c=>c.n===1).length;while(t>21&&aces-->0)t-=10;return t;};
+function render(){ $("#cards").innerHTML=hand.map(c=>`<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`).join("");}
+function finish(msg){playing=false;$("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;$("#hit").classList.add("hidden");$("#stand").classList.add("hidden");}
+$("#deal").onclick=()=>{hand=[card(),card()];playing=true;render();$("#cards-result").textContent=`Sua pontuação: ${total()}`;$("#hit").classList.remove("hidden");$("#stand").classList.remove("hidden");if(total()===21)finish("21!");};
+$("#hit").onclick=()=>{if(!playing)return;hand.push(card());render();if(total()>21)finish("Passou de 21.");else $("#cards-result").textContent=`Sua pontuação: ${total()}`;};
+$("#stand").onclick=()=>{if(playing)finish("Rodada encerrada.");};
+showPage("home");
+</script>
+</body></html>
