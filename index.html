@@ -6,212 +6,117 @@
 <meta name="theme-color" content="#090909">
 <title>APEXBET</title>
 <style>
-:root{--bg:#090909;--surface:#121212;--border:#2a2a2a;--red:#c51d35;--gold:#b99a59;--text:#f2f0ed;--muted:#96918d}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% -15%,rgba(197,29,53,.18),transparent 42%),var(--bg);font-family:Inter,Arial,sans-serif}
-button{font:inherit;cursor:pointer}.page{width:min(1180px,calc(100% - 40px));margin:auto}
-.header{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:13px;letter-spacing:2px;font-weight:800}.brand-symbol{width:35px;height:35px;border:1px solid var(--gold);border-radius:9px;transform:rotate(45deg)}
-nav{display:flex;gap:5px}.nav-item{color:#aaa;background:transparent;border:0;padding:11px 13px;border-radius:7px;font-size:12px}.nav-item.active{color:white;background:rgba(197,29,53,.16);box-shadow:inset 0 -2px var(--red)}
-#session-label{font-size:11px;color:var(--gold)}.view{padding:27px 0}.hidden{display:none!important}
-.hero{display:grid;grid-template-columns:1.55fr .8fr;gap:18px;margin-bottom:22px}.hero-main,.hero-side,.panel,.game-card{border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#191919,#101010);padding:24px}
-.hero-main{min-height:220px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,rgba(8,8,8,.98),rgba(8,8,8,.65)),radial-gradient(circle at 82% 50%,rgba(197,29,53,.27),transparent 36%),#151515}
-.eyebrow,.section-title small{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:700}.hero h1,.section-title h1{font-size:clamp(27px,4vw,39px);margin:12px 0 10px}.hero p,.panel p,.game-card p,.section-title p{color:var(--muted);font-size:13px;line-height:1.6}
-.hero-side{display:flex;flex-direction:column;justify-content:space-between;gap:12px}.hero-side strong{font-size:28px}.primary,.secondary{border:0;border-radius:6px;padding:11px 18px;font-size:11px;font-weight:700}.primary{background:var(--red);color:white}.secondary{background:#242424;color:#eee;border:1px solid #393939}
-.section-title{margin-bottom:17px}.section-title h1{margin-bottom:5px}.games{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.game-card{background:var(--surface)}.game-art{height:130px;border-radius:9px;background:radial-gradient(circle,#3b1820,#111 70%);display:grid;place-items:center;color:var(--gold);font-size:58px}.cards-art{letter-spacing:10px}
-.result{margin-top:13px;padding:12px;background:#202020;border-radius:7px;color:var(--gold);font-size:12px;min-height:40px}.cards{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.playing-card{padding:12px 15px;background:#eee;color:#171717;border-radius:7px;font-size:20px;font-weight:800}.playing-card.red{color:#b71932}
-.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.auth-grid .panel{margin:0}label{display:block;color:#ccc;font-size:12px;margin:13px 0}input{display:block;width:100%;margin-top:7px;padding:12px;background:#090909;border:1px solid #393939;border-radius:6px;color:white;outline-color:var(--gold)}.message{min-height:18px;color:#e4b7be;font-size:12px}
-.wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}.wallet-balance{background:linear-gradient(120deg,rgba(197,29,53,.2),#171717);border:1px solid #54212b;border-radius:10px;padding:18px}.wallet-balance strong{font-size:30px;color:var(--gold)}.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wallet-form{border:1px solid var(--border);border-radius:10px;padding:17px;background:#151515}.wallet-form h3{margin:0 0 8px}.wallet-form button{margin-top:8px}.history-item,.request-item{padding:12px;border-bottom:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.history-item:last-child,.request-item:last-child{border-bottom:0}.positive{color:#79c98b}.negative{color:#e58b98}.muted{color:var(--muted);font-size:12px}.admin-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-list{border:1px solid var(--border);border-radius:10px;padding:14px;background:#151515;min-width:0}.request-actions{display:flex;gap:6px;margin-top:8px}.request-actions button{padding:7px 10px;font-size:10px}
-footer{display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:25px;padding:17px 0 25px;color:#777;font-size:9px}footer span{color:var(--gold)}
-@media(max-width:700px){.page{width:calc(100% - 26px)}.header{min-height:70px;flex-wrap:wrap;padding:10px 0}.brand b{display:none}.nav-item{padding:9px 8px;font-size:10px}.hero,.games,.auth-grid,.wallet-grid,.wallet-actions,.admin-columns{grid-template-columns:1fr}.view{padding-top:19px}}
+:root{--bg:#090909;--surface:#121212;--surface2:#181818;--border:#2b2929;--red:#c51d35;--gold:#b99a59;--text:#f2f0ed;--muted:#96918d;--green:#79c98b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% -15%,rgba(197,29,53,.18),transparent 42%),var(--bg);font-family:Inter,Arial,sans-serif}button{font:inherit;cursor:pointer}
+.app{width:min(1240px,calc(100% - 36px));margin:auto}.header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:18px}.brand{display:flex;align-items:center;gap:13px;letter-spacing:2px;font-weight:900}.brand-symbol{width:34px;height:34px;border:1px solid var(--gold);border-radius:9px;transform:rotate(45deg)}nav{display:flex;gap:5px}.nav-item{color:#aaa;background:transparent;border:0;padding:11px 14px;border-radius:7px;font-size:12px}.nav-item.active{color:white;background:rgba(197,29,53,.16);box-shadow:inset 0 -2px var(--red)}#session-label{font-size:11px;color:var(--gold)}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;padding:25px 0}.sidebar{background:linear-gradient(160deg,#171717,#101010);border:1px solid var(--border);border-radius:14px;padding:19px;height:max-content;position:sticky;top:18px}.user-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7b1427,#211014);border:1px solid #753040;color:var(--gold);font-size:22px;font-weight:800;margin-bottom:12px}.sidebar h3{font-size:15px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.side-line{height:1px;background:var(--border);margin:17px 0}.side-link{display:flex;width:100%;text-align:left;background:transparent;border:0;color:#c9c5c2;padding:11px 10px;border-radius:7px;font-size:12px;margin:3px 0}.side-link.active,.side-link:hover{background:rgba(197,29,53,.15);color:#fff}.side-balance{background:linear-gradient(130deg,rgba(197,29,53,.19),#171717);border:1px solid #54212b;border-radius:10px;padding:14px;margin-top:14px}.side-balance strong{display:block;font-size:24px;color:var(--gold);margin:6px 0}
+main{min-width:0}.view{min-width:0}.hidden{display:none!important}.welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:19px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:800}.welcome h1{font-size:clamp(25px,4vw,35px);margin:8px 0}.welcome p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.panel{border:1px solid var(--border);border-radius:13px;background:linear-gradient(145deg,#191919,#101010);padding:20px}.balance-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,rgba(197,29,53,.22),#171717 65%);border-color:#54212b;margin-bottom:17px}.balance-panel strong{font-size:clamp(27px,4vw,36px);color:var(--gold);display:block;margin:7px 0}.balance-icon{font-size:35px;color:var(--gold);opacity:.9}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 20px}.action-card{min-height:137px;border:1px solid var(--border);border-radius:12px;padding:17px;background:linear-gradient(145deg,#191919,#111);color:var(--text);text-align:left;transition:.18s}.action-card:hover{border-color:#753040;transform:translateY(-2px)}.action-icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:rgba(197,29,53,.17);color:var(--gold);font-size:19px;margin-bottom:13px}.action-card b{display:block;font-size:13px;margin-bottom:5px}.action-card small{font-size:10px;color:var(--muted);line-height:1.4}.section-heading{display:flex;justify-content:space-between;align-items:center;margin:21px 0 12px}.section-heading h2{font-size:16px;margin:0}.notice{border:1px solid #493c25;background:rgba(185,154,89,.08);padding:12px 14px;border-radius:9px;color:#c9b98f;font-size:11px;line-height:1.55;margin-top:15px}
+.history{border:1px solid var(--border);border-radius:11px;overflow:hidden;background:#131313}.history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border);font-size:12px}.history-row:last-child{border:0}.history-row small{display:block;color:var(--muted);margin-top:4px}.point-plus{color:var(--green);font-weight:800}.empty{padding:18px;color:var(--muted);font-size:12px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-panel{border:1px solid var(--border);border-radius:12px;padding:20px;background:#151515}.form-panel h2{margin-top:0;font-size:18px}label{display:block;color:#ccc;font-size:12px;margin:13px 0}input{display:block;width:100%;margin-top:7px;padding:12px;background:#090909;border:1px solid #393939;border-radius:6px;color:white;outline-color:var(--gold)}.primary,.secondary{border:0;border-radius:6px;padding:11px 17px;font-size:11px;font-weight:800}.primary{background:var(--red);color:white}.secondary{background:#242424;color:#eee;border:1px solid #393939}.message{min-height:18px;color:#e4b7be;font-size:12px}.profile-panel{margin-bottom:15px}.profile-panel p{font-size:13px;color:var(--muted)}.info-card{border:1px solid var(--border);border-radius:12px;background:#151515;padding:20px;margin-bottom:14px}.info-card h2{font-size:17px;margin:0 0 8px}.info-card p{color:var(--muted);font-size:13px;line-height:1.6}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.game-card{border:1px solid var(--border);border-radius:12px;background:#151515;padding:18px}.game-art{height:105px;border-radius:9px;background:radial-gradient(circle,#3b1820,#111 70%);display:grid;place-items:center;color:var(--gold);font-size:48px}.game-card h2{font-size:17px}.game-card p{color:var(--muted);font-size:12px;line-height:1.5}.result{margin-top:12px;padding:11px;background:#202020;border-radius:7px;color:var(--gold);font-size:12px;min-height:38px}.cards{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.playing-card{padding:10px 13px;background:#eee;color:#171717;border-radius:7px;font-size:19px;font-weight:800}.playing-card.red{color:#b71932}footer{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding:17px 0 24px;color:#777;font-size:10px}footer span{color:var(--gold)}
+@media(max-width:850px){.layout{grid-template-columns:205px minmax(0,1fr);gap:14px}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.app{width:calc(100% - 24px)}.header{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0}.brand b{font-size:13px}nav{order:3;width:100%;justify-content:space-between}.nav-item{flex:1;padding:10px 5px}.layout{display:block;padding-top:14px}.sidebar{position:static;margin-bottom:15px;padding:13px}.sidebar-profile{display:flex;align-items:center;gap:12px}.user-avatar{width:42px;height:42px;margin:0}.sidebar .side-line,.sidebar nav,.side-balance{display:none}.welcome{align-items:flex-start}.welcome h1{font-size:26px}.balance-panel{padding:16px}.actions{gap:9px}.action-card{min-height:125px;padding:13px}.auth-grid,.games{grid-template-columns:1fr}.history-row{padding:12px}.layout{padding-bottom:15px}}
 </style>
 </head>
 <body>
-<div class="page">
-<header class="header"><div class="brand"><span class="brand-symbol" aria-hidden="true"></span><b>APEXBET</b></div>
-<nav aria-label="Navegação"><button class="nav-item active" data-page="home">Início</button><button class="nav-item" data-page="games">Jogos</button><button class="nav-item" data-page="account">Conta</button></nav><div id="session-label">Visitante</div></header>
+<div class="app">
+<header class="header">
+ <div class="brand"><span class="brand-symbol" aria-hidden="true"></span><b>APEXBET</b></div>
+ <nav aria-label="Navegação"><button class="nav-item active" data-page="home">Início</button><button class="nav-item" data-page="games">Jogos</button><button class="nav-item" data-page="account">Conta</button></nav>
+ <div id="session-label">Visitante</div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="sidebar-profile"><div class="user-avatar" id="avatar">A</div><div><h3 id="side-username">Visitante</h3><div class="muted" id="side-id">Entre na sua conta</div></div></div>
+ <div class="side-line"></div>
+ <nav aria-label="Menu da carteira">
+  <button class="side-link active" data-wallet-view="overview">▦ &nbsp; Visão geral</button>
+  <button class="side-link" data-wallet-view="deposit">＋ &nbsp; Solicitar pontos</button>
+  <button class="side-link" data-wallet-view="withdraw">ⓘ &nbsp; Regras dos pontos</button>
+  
+  <button class="side-link" data-wallet-view="statement">▤ &nbsp; Extrato</button>
+ </nav>
+ <div class="side-balance"><div class="eyebrow">MEUS PONTOS</div><strong id="side-balance">0</strong><span class="muted">Pontos recreativos</span></div>
+</aside>
 <main>
 <section id="home" class="view">
-<div class="hero"><div class="hero-main"><div class="eyebrow">BEM-VINDO À</div><h1>APEXBET</h1><p class="hero-copy">Entretenimento e créditos virtuais.</p><button class="primary" id="bapostar">Ver jogos</button></div>
-<aside class="hero-side"><div><b>Saldo virtual</b><div class="eyebrow">CRÉDITOS APEX</div></div><strong id="home-balance">—</strong><span class="muted" id="home-user">Entre na sua conta para ver suas informações.</span><button class="secondary" id="home-account">Acessar conta</button></aside></div>
-<div class="panel"><h2>Bem-vindo à APEXBET</h2><p>Explore os minijogos recreativos disponíveis. Os créditos são virtuais, sem valor monetário, sem apostas e sem prêmios.</p></div>
+ <div class="welcome"><div><div class="eyebrow">PAINEL DO USUÁRIO</div><h1>Minha Carteira</h1><p>Bem-vindo à sua área pessoal APEXBET.</p></div><button class="secondary" id="home-account">Minha conta</button></div>
+ <div class="balance-panel"><div><div class="eyebrow">SALDO DE PONTOS</div><strong id="main-balance">0</strong><div class="muted">Pontos demonstrativos · sem valor financeiro</div></div><div class="balance-icon">◈</div></div>
+ <div class="section-heading"><h2>Serviços da carteira</h2><span class="muted">3 opções</span></div>
+ <div class="actions">
+  <button class="action-card" data-wallet-view="deposit"><span class="action-icon">＋</span><b>Solicitar pontos</b><small>Envie seu perfil do Diplomacia para conferência manual</small></button>
+  <button class="action-card" data-wallet-view="withdraw"><span class="action-icon">ⓘ</span><b>Regras dos pontos</b><small>Consulte as condições de uso dos pontos recreativos</small></button>
+  
+  <button class="action-card" data-wallet-view="statement"><span class="action-icon">▤</span><b>Extrato</b><small>Veja o histórico local de atividades recreativas</small></button>
+ </div>
+ <div class="section-heading"><h2>Atividade recente</h2><button class="secondary" data-wallet-view="statement">Ver extrato</button></div>
+ <div class="history" id="recent-history"><div class="empty">Entre na sua conta para visualizar suas atividades.</div></div>
+ <div class="notice">Os pontos APEX são exclusivamente recreativos. Não podem ser comprados, sacados, transferidos, apostados, trocados por prêmios ou convertidos em dinheiro ou moeda de outros jogos.</div>
 </section>
-<section id="games" class="view hidden"><div class="section-title"><small>ÁREA DE ENTRETENIMENTO</small><h1>Jogos</h1><p>Minijogos recreativos, sem apostas, compras ou prêmios.</p></div>
-<div class="games">
-<article class="game-card"><div class="game-art">◉</div><h2>Jogo do Pato</h2><p>Gire a roleta e descubra uma cor aleatória.</p><button class="primary" id="spin">Girar roleta</button><div class="result" id="roulette-result">Aguardando giro</div></article>
-<article class="game-card"><div class="game-art cards-art">♠ ♥</div><h2>Jogo da Caveira</h2><p>Cartas inspiradas no Blackjack. Tente chegar perto de 21 sem ultrapassar.</p><button class="primary" id="deal">Distribuir cartas</button><div class="cards" id="cards"></div><div class="result" id="cards-result">Pronto para jogar</div><button class="secondary hidden" id="hit">Pedir carta</button> <button class="secondary hidden" id="stand">Parar</button></article>
-</div></section>
-<section id="account" class="view hidden"><div class="section-title"><small>ÁREA PESSOAL</small><h1>Conta</h1></div>
-<div id="auth-panel" class="auth-grid">
-<form id="login-form" class="panel"><h2>Entrar</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><button class="primary">Entrar</button><p class="message" id="login-message"></p></form>
-<form id="signup-form" class="panel"><h2>Criar conta</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="primary">Cadastrar</button><p class="message" id="signup-message"></p><small style="color:#888">Use um nome exclusivo. A senha deve ter ao menos 8 caracteres.</small></form></div>
-<div id="profile-panel" class="panel hidden"><h2>Informações da conta</h2><p>Nome de usuário: <b id="profile-username"></b></p><p>ID da conta: <b id="profile-id"></b></p><button class="secondary" id="logout">Sair da conta</button></div>
-<div id="wallet-panel" class="panel hidden" style="margin-top:16px">
-  <h2>Carteira de créditos virtuais</h2><p>Créditos exclusivos da APEXBET. Não possuem valor monetário e não podem ser convertidos em dinheiro ou moeda de outros jogos.</p>
-  <div class="wallet-balance"><div class="eyebrow">SALDO DISPONÍVEL</div><strong id="wallet-balance">0</strong><div class="muted">Créditos APEX</div></div>
-  <div class="wallet-grid">
-    <form id="add-request-form" class="wallet-form"><h3>Solicitar créditos</h3><p>Envie uma solicitação para análise administrativa.</p><label>Quantidade<input name="amount" type="number" min="1" max="1000000" step="1" required></label><button class="primary">Enviar solicitação</button><p class="message" id="add-message"></p></form>
-    <form id="withdraw-request-form" class="wallet-form"><h3>Solicitar retirada</h3><p>A solicitação será analisada. A quantidade será debitada apenas se aprovada e houver saldo disponível.</p><label>Quantidade<input name="amount" type="number" min="1" max="1000000" step="1" required></label><button class="primary">Enviar solicitação</button><p class="message" id="withdraw-message"></p></form>
-  </div>
-  <form id="transfer-form" class="wallet-form" style="margin-top:14px"><h3>Transferir créditos</h3><p>Transferência automática entre contas APEXBET.</p><label>ID da conta destinatária<input name="targetAccountNumber" type="number" min="1" step="1" required></label><label>Quantidade<input name="amount" type="number" min="1" max="1000000" step="1" required></label><button class="primary">Transferir</button><p class="message" id="transfer-message"></p></form>
-  <div class="wallet-form" style="margin-top:14px"><h3>Extrato</h3><div id="wallet-history" class="muted">Carregando extrato...</div></div>
-</div>
-<div id="admin-panel" class="panel hidden" style="margin-top:16px">
-  <h2>Painel administrativo</h2><p>Acesso restrito à conta administrativa autorizada.</p>
-  <div class="admin-columns">
-    <div class="admin-list"><h3>Solicitações de créditos</h3><div id="admin-add-list" class="muted">Carregando...</div></div>
-    <div class="admin-list"><h3>Solicitações de retirada</h3><div id="admin-withdraw-list" class="muted">Carregando...</div></div>
-  </div>
-</div>
-</section>
-</main><footer><span>APEXBET · créditos virtuais</span><span>Entretenimento recreativo</span></footer>
-</div>
 
+<section id="wallet-detail" class="view hidden">
+ <div class="welcome"><div><div class="eyebrow">ÁREA PESSOAL</div><h1 id="detail-title">Carteira</h1><p id="detail-subtitle">Informações sobre seus pontos recreativos.</p></div><button class="secondary" id="back-home">Voltar</button></div>
+ <div class="info-card" id="detail-content"></div>
+</section>
+
+<section id="games" class="view hidden">
+ <div class="welcome"><div><div class="eyebrow">ÁREA DE ENTRETENIMENTO</div><h1>Jogos</h1><p>Minijogos recreativos, sem apostas, compras ou prêmios.</p></div></div>
+ <div class="games">
+  <article class="game-card"><div class="game-art">◉</div><h2>Jogo do Pato</h2><p>Gire a roleta recreativa e descubra uma cor aleatória. O resultado não altera seu saldo.</p><button class="primary" id="spin">Girar roleta</button><div class="result" id="roulette-result">Aguardando giro</div></article>
+  <article class="game-card"><div class="game-art">♠ ♥</div><h2>Jogo da Caveira</h2><p>Jogo de cartas demonstrativo. A pontuação não gera créditos nem prêmios.</p><button class="primary" id="deal">Distribuir cartas</button><div class="cards" id="cards"></div><div class="result" id="cards-result">Pronto para jogar</div><button class="secondary hidden" id="hit">Pedir carta</button> <button class="secondary hidden" id="stand">Parar</button></article>
+ </div>
+</section>
+
+<section id="account" class="view hidden">
+ <div class="welcome"><div><div class="eyebrow">ÁREA PESSOAL</div><h1>Conta</h1><p>Entre ou crie seu acesso APEXBET.</p></div></div>
+ <div id="auth-panel" class="auth-grid">
+  <form id="login-form" class="form-panel"><h2>Entrar</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><button class="primary">Entrar</button><p class="message" id="login-message"></p></form>
+  <form id="signup-form" class="form-panel"><h2>Criar conta</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="primary">Cadastrar</button><p class="message" id="signup-message"></p><small class="muted">Use 3 a 24 caracteres. A senha deve ter ao menos 8 caracteres.</small></form>
+ </div>
+ <div id="profile-panel" class="info-card profile-panel hidden"><h2>Informações da conta</h2><p>Nome de usuário: <b id="profile-username"></b></p><p>ID da conta: <b id="profile-id"></b></p><button class="secondary" id="logout">Sair da conta</button></div>
+ <div id="my-requests-panel" class="info-card hidden"><h2>Minhas solicitações de pontos</h2><div id="my-requests-list" class="history"><div class="empty">Carregando...</div></div></div>
+ <div id="admin-panel" class="info-card hidden"><h2>Painel de administração · revisão manual</h2><p>Confira o link HTTPS enviado pelo usuário. Só aprove solicitações de pontos recreativos após sua verificação.</p><div id="admin-requests-list" class="history"><div class="empty">Carregando solicitações...</div></div></div>
+</section>
+</main>
+</div>
+<footer><span>APEXBET · pontos recreativos</span><span>Entretenimento demonstrativo</span></footer>
+</div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,runTransaction,serverTimestamp,collection,query,orderBy,limit,onSnapshot,where} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyByYIT4awnXTgIhlB-xDQF7FMzhS1Qt79Y",
-  authDomain: "apexbet-34128.firebaseapp.com",
-  projectId: "apexbet-34128",
-  storageBucket: "apexbet-34128.firebasestorage.app",
-  messagingSenderId: "425837849319",
-  appId: "1:425837849319:web:b6c496c28f1b41b30fd042",
-  measurementId: "G-VYSN1YGLZT"
-};
-const ADMIN_UID="vceiCD7LFfV0HdjHL1Sgbs0mv242";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app);
-const createWalletRequest=httpsCallable(functions,"createWalletRequest");
-const transferCredits=httpsCallable(functions,"transferCredits");
-const adminReviewRequest=httpsCallable(functions,"adminReviewRequest");
-const $=s=>document.querySelector(s);
-let stopWallet=null,stopHistory=null,stopAddRequests=null,stopWithdrawRequests=null,currentUser=null;
-
+import {getFirestore,doc,getDoc,runTransaction,serverTimestamp,collection,addDoc,query,where,orderBy,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyByYIT4awnXTgIhlB-xDQF7FMzhS1Qt79Y",authDomain:"apexbet-34128.firebaseapp.com",projectId:"apexbet-34128",storageBucket:"apexbet-34128.firebasestorage.app",messagingSenderId:"425837849319",appId:"1:425837849319:web:b6c496c28f1b41b30fd042",measurementId:"G-VYSN1YGLZT"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);const ADMIN_UID="vceiCD7LFfV0HdjHL1Sgbs0mv242";let currentUser=null,currentUsername="";let activity=[];let stopOwnRequests=null,stopAdminRequests=null,pointsUnsub=null;
 function showPage(page){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==page));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-$("#bapostar").onclick=()=>showPage("games");$("#home-account").onclick=()=>showPage("account");
-const internalEmail=username=>username.toLowerCase()+"@login.apexbet.invalid";
+$("#home-account").onclick=()=>showPage("account");$("#back-home").onclick=()=>showPage("home");
+document.querySelectorAll("[data-wallet-view]").forEach(b=>b.addEventListener("click",()=>openWalletView(b.dataset.walletView)));
+const internalEmail=u=>u.toLowerCase()+"@login.apexbet.invalid";
 function usernameOk(u){return /^[a-z0-9_]{3,24}$/.test(u);}
-function errorText(e){const c=e?.code||"";if(c.includes("email-already-in-use"))return"Esse nome de usuário já está em uso.";if(c.includes("invalid-credential")||c.includes("user-not-found")||c.includes("wrong-password"))return"Nome de usuário ou senha incorretos.";if(c.includes("weak-password"))return"A senha deve ter pelo menos 8 caracteres.";if(c.includes("operation-not-allowed"))return"Ative E-mail/senha no Firebase Authentication.";if(c.includes("permission-denied"))return"Sem permissão no Firestore. Confira as regras.";return e?.message||"Ocorreu um erro. Confira se as funções do Firebase foram publicadas.";}
-
-async function allocateAccountNumber(uid,username){
- const userRef=doc(db,"users",uid),counterRef=doc(db,"metadata","accountCounter");
- return await runTransaction(db,async tx=>{
-  const userSnap=await tx.get(userRef),counterSnap=await tx.get(counterRef);
-  if(userSnap.exists()){const n=userSnap.data().accountNumber;if(Number.isInteger(n)&&n>0)return n;}
-  const current=counterSnap.exists()?Number(counterSnap.data().count)||0:0,next=current+1;
-  tx.set(counterRef,{count:next});
-  tx.set(userRef,{username,accountNumber:next,createdAt:serverTimestamp()},{merge:true});
-  return next;
- });
-}
-function stopListeners(){[stopWallet,stopHistory,stopAddRequests,stopWithdrawRequests].forEach(fn=>{if(fn)fn();});stopWallet=stopHistory=stopAddRequests=stopWithdrawRequests=null;}
-function fmt(n){return Number(n||0).toLocaleString("pt-BR");}
-function showMessage(selector,msg){$(selector).textContent=msg;}
-function startWallet(user){
- stopListeners();
- const walletRef=doc(db,"wallets",user.uid);
- stopWallet=onSnapshot(walletRef,s=>{const balance=s.exists()?s.data().balance||0:0;$("#wallet-balance").textContent=fmt(balance);$("#home-balance").textContent=fmt(balance);},e=>console.error(e));
- const histQ=query(collection(db,"wallets",user.uid,"transactions"),orderBy("createdAt","desc"),limit(20));
- stopHistory=onSnapshot(histQ,s=>{
-  const el=$("#wallet-history");
-  if(s.empty){el.textContent="Nenhuma movimentação registrada.";return;}
-  el.innerHTML=s.docs.map(d=>{const x=d.data(),positive=x.direction==="in";return `<div class="history-item"><span>${escapeHtml(x.description||x.type||"Movimentação")}<br><small>${escapeHtml(d.id)}</small></span><b class="${positive?"positive":"negative"}">${positive?"+":"−"}${fmt(x.amount)}</b></div>`;}).join("");
- },e=>{$("#wallet-history").textContent="Não foi possível carregar o extrato.";console.error(e);});
- if(user.uid===ADMIN_UID)startAdminLists();
-}
+function errorText(e){const c=e?.code||"";if(c.includes("email-already-in-use"))return"Esse nome de usuário já está em uso.";if(c.includes("invalid-credential")||c.includes("user-not-found")||c.includes("wrong-password"))return"Nome de usuário ou senha incorretos.";if(c.includes("weak-password"))return"A senha deve ter pelo menos 8 caracteres.";if(c.includes("operation-not-allowed"))return"Ative E-mail/senha no Firebase Authentication.";if(c.includes("permission-denied"))return"Sem permissão no Firestore. Confira as regras.";return e?.message||"Ocorreu um erro. Tente novamente.";}
+async function allocateAccountNumber(uid,username){const userRef=doc(db,"users",uid),counterRef=doc(db,"metadata","accountCounter");return await runTransaction(db,async tx=>{const us=await tx.get(userRef),cs=await tx.get(counterRef);if(us.exists()){const n=us.data().accountNumber;if(Number.isInteger(n)&&n>0)return n;}const next=(cs.exists()?Number(cs.data().count)||0:0)+1;tx.set(counterRef,{count:next});tx.set(userRef,{username,accountNumber:next,createdAt:serverTimestamp()},{merge:true});return next;});}
+function renderPoints(value=0){const n=Number(value||0).toLocaleString("pt-BR");$("#main-balance").textContent=n;$("#side-balance").textContent=n;}
+function watchPoints(){if(pointsUnsub)pointsUnsub();if(!currentUser)return;pointsUnsub=onSnapshot(doc(db,"communityPointBalances",currentUser.uid),snap=>renderPoints(snap.exists()?snap.data().points:0),err=>console.error("Saldo de pontos:",err));}
+function dateLabel(ts){try{return ts?.toDate?ts.toDate().toLocaleString("pt-BR"):"Data aguardando";}catch{return"Data indisponível";}}
+function watchRequests(){if(stopOwnRequests)stopOwnRequests();if(stopAdminRequests)stopAdminRequests();if(!currentUser)return;const ownQ=query(collection(db,"communityPointRequests"),where("uid","==",currentUser.uid));stopOwnRequests=onSnapshot(ownQ,snap=>{const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("#my-requests-list").innerHTML=rows.length?rows.map(r=>`<div class="history-row"><span><b>Solicitação #${escapeHtml(r.shortId||r.id.slice(0,8))}</b><small>${escapeHtml(dateLabel(r.createdAt))} · ${escapeHtml(r.amount)} pontos · ${escapeHtml(r.status)}</small></span><b>${r.status==="approved"?"Aprovada":r.status==="rejected"?"Rejeitada":"Pendente"}</b></div>`).join(""):'<div class="empty">Você ainda não enviou solicitações.</div>';},err=>{$("#my-requests-list").innerHTML='<div class="empty">Não foi possível carregar. Confira as regras do Firestore.</div>';console.error(err);});if(currentUser.uid===ADMIN_UID){$("#admin-panel").classList.remove("hidden");const adminQ=query(collection(db,"communityPointRequests"),where("status","==","pending"));stopAdminRequests=onSnapshot(adminQ,snap=>{const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));$("#admin-requests-list").innerHTML=rows.length?rows.map(r=>`<div class="history-row" style="display:block"><b>Pedido #${escapeHtml(r.shortId||r.id.slice(0,8))}</b><small>Usuário: ${escapeHtml(r.username)} · UID: ${escapeHtml(r.uid)}</small><small>Quantidade solicitada: ${escapeHtml(r.amount)} pontos · ${escapeHtml(dateLabel(r.createdAt))}</small><small>Motivo: ${escapeHtml(r.reason||"Não informado")}</small><small>Perfil Diplomacia: <a href="${escapeHtml(r.profileUrl)}" target="_blank" rel="noopener noreferrer" style="color:#d9b86f">Abrir link HTTPS</a></small><div style="display:flex;gap:8px;margin-top:10px"><button class="primary" data-approve="${r.id}">Aprovar pontos</button><button class="secondary" data-reject="${r.id}">Rejeitar</button></div></div>`).join(""):'<div class="empty">Nenhuma solicitação pendente.</div>';$("#admin-requests-list").querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>reviewPointRequest(b.dataset.approve,"approved"));$("#admin-requests-list").querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>reviewPointRequest(b.dataset.reject,"rejected"));},err=>{$("#admin-requests-list").innerHTML='<div class="empty">Falha ao consultar pedidos. Confira as regras do Firestore.</div>';console.error(err);});}else{$("#admin-panel").classList.add("hidden");}}
+async function reviewPointRequest(requestId,status){if(currentUser?.uid!==ADMIN_UID)return alert("Acesso restrito à administração.");try{await runTransaction(db,async tx=>{const rr=doc(db,"communityPointRequests",requestId),rs=await tx.get(rr);if(!rs.exists()||rs.data().status!=="pending")throw new Error("Esta solicitação já foi analisada.");const data=rs.data();if(status==="approved"){const br=doc(db,"communityPointBalances",data.uid),bs=await tx.get(br),current=bs.exists()?Number(bs.data().points)||0:0;tx.set(br,{uid:data.uid,points:current+Number(data.amount),updatedAt:serverTimestamp()},{merge:true});}tx.update(rr,{status,reviewedAt:serverTimestamp(),reviewedBy:currentUser.uid});});alert(status==="approved"?"Solicitação aprovada. Pontos recreativos adicionados.":"Solicitação rejeitada.");}catch(e){alert(e.message||"Não foi possível revisar o pedido.");}}
+function loadActivity(){try{activity=JSON.parse(localStorage.getItem("apex_activity_"+currentUser.uid)||"[]");if(!Array.isArray(activity))activity=[];}catch{activity=[];}renderActivity();}
+function renderActivity(){const html=activity.slice(0,8).map(x=>`<div class="history-row"><span>${escapeHtml(x.title)}<small>${escapeHtml(x.date)}</small></span><b class="point-plus">${escapeHtml(x.detail||"Registro")}</b></div>`).join("");const empty='<div class="empty">Nenhuma atividade registrada nesta sessão.</div>';$("#recent-history").innerHTML=html||empty;const all=activity.map(x=>`<div class="history-row"><span>${escapeHtml(x.title)}<small>${escapeHtml(x.date)}</small></span><b class="point-plus">${escapeHtml(x.detail||"Registro")}</b></div>`).join("");$("#detail-content").innerHTML=all||empty;}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function startAdminLists(){
- const makeList=(type,selector)=>{
-  const q=query(collection(db,"walletRequests"),where("type","==",type),where("status","==","pending"),orderBy("createdAt","asc"));
-  return onSnapshot(q,s=>{
-   const el=$(selector);
-   if(s.empty){el.textContent="Nenhuma solicitação pendente.";return;}
-   el.innerHTML=s.docs.map(d=>{const x=d.data();return `<div class="request-item"><div><b>${fmt(x.amount)} créditos</b><br><span>${escapeHtml(x.username||"Conta")} · ID ${escapeHtml(x.accountNumber||"?")}</span><br><small>${escapeHtml(d.id)}</small></div><div class="request-actions"><button class="primary" data-approve="${d.id}">Aprovar</button><button class="secondary" data-reject="${d.id}">Recusar</button></div></div>`;}).join("");
-   el.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>review(b.dataset.approve,"approve"));
-   el.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>review(b.dataset.reject,"reject"));
-  },e=>{console.error(e);$(selector).textContent="Falha ao carregar solicitações.";});
- };
- stopAddRequests=makeList("add"," #admin-add-list".trim());
- stopWithdrawRequests=makeList("withdraw","#admin-withdraw-list");
-}
-async function review(requestId,decision){
- try{await adminReviewRequest({requestId,decision});}
- catch(e){alert(errorText(e));}
-}
-async function loadProfile(user){
- currentUser=user;
- let username=user.email?.replace(/@login\.apexbet\.invalid$/i,"")||"Usuário",accountNumber="Indisponível";
- try{
-  const snap=await getDoc(doc(db,"users",user.uid));
-  if(snap.exists()&&snap.data().username)username=snap.data().username;
-  accountNumber=await allocateAccountNumber(user.uid,username);
-  $("#profile-username").textContent=username;$("#profile-id").textContent=accountNumber;
-  $("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#wallet-panel").classList.remove("hidden");
-  $("#session-label").textContent=username;$("#home-user").textContent=username;startWallet(user);
-  const isAdmin=user.uid===ADMIN_UID;$("#admin-panel").classList.toggle("hidden",!isAdmin);
- }catch(e){console.error(e);$("#profile-username").textContent=username;$("#profile-id").textContent=accountNumber;$("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#wallet-panel").classList.add("hidden");$("#admin-panel").classList.add("hidden");$("#session-label").textContent=username;$("#home-user").textContent=username;}
-}
+function openWalletView(which){if(!currentUser){showPage("account");return;}const info={deposit:["Solicitar pontos","Envie os dados para conferência manual da administração."],withdraw:["Regras dos pontos","Condições do sistema de pontos recreativos."],transfer:["Pontos intransferíveis","Os pontos não podem ser enviados entre contas."],statement:["Extrato","Histórico das atividades recreativas."]};const [title,subtitle]=info[which]||info.statement;$("#detail-title").textContent=title;$("#detail-subtitle").textContent=subtitle;const messages={deposit:`<h2>Solicitação de pontos comunitários</h2><p>Preencha os dados abaixo para solicitar pontos recreativos por participação na comunidade. A administração fará a verificação manual do perfil. O link não movimenta moeda nem envia itens do Diplomacia.</p><form id="community-points-form"><label>Quantidade de pontos recreativos solicitada<input name="amount" type="number" min="1" max="1000" step="1" required placeholder="Ex.: 100"></label><label>Link HTTPS do seu perfil no Diplomacia<input name="profileUrl" type="url" required inputmode="url" placeholder="https://..." autocomplete="url"></label><label>Motivo da solicitação<input name="reason" type="text" maxlength="180" required placeholder="Ex.: participação em atividade comunitária"></label><button class="primary" type="submit">Enviar para análise manual</button><p class="message" id="request-message"></p></form><div class="notice">A aprovação concede somente pontos recreativos internos. Eles não têm valor financeiro, não podem ser sacados, transferidos, apostados ou trocados por moeda, bens ou prêmios.</div>`,withdraw:"<h2>Não existe saque</h2><p>Os pontos são recreativos e sem valor financeiro. Não podem ser retirados, resgatados, convertidos em dinheiro ou moeda do Diplomacia.</p>",transfer:"<h2>Pontos pessoais e intransferíveis</h2><p>Os pontos ficam associados ao perfil e não podem ser enviados para outras contas.</p>",statement:"<h2>Histórico de atividades</h2><p>Este extrato registra atividades demonstrativas realizadas neste navegador.</p>"};$("#detail-content").innerHTML=messages[which]||messages.statement;if(which==="deposit"){$("#community-points-form").addEventListener("submit",submitCommunityPointsRequest);}if(which==="statement")renderActivity();document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.walletView===which));showPage("wallet-detail");}
+async function submitCommunityPointsRequest(e){e.preventDefault();if(!currentUser)return;const f=new FormData(e.currentTarget),amount=Number(f.get("amount")),profileUrl=String(f.get("profileUrl")||"").trim(),reason=String(f.get("reason")||"").trim(),m=$("#request-message");let url;try{url=new URL(profileUrl);}catch{m.textContent="Informe um link válido.";return;}if(url.protocol!=="https:"){m.textContent="O link precisa começar com https://";return;}if(!Number.isInteger(amount)||amount<1||amount>1000){m.textContent="A quantidade deve ser de 1 a 1.000 pontos.";return;}m.textContent="Enviando para análise...";try{const ref=await addDoc(collection(db,"communityPointRequests"),{uid:currentUser.uid,username:currentUsername,amount,profileUrl:url.href,reason,status:"pending",createdAt:serverTimestamp()});m.textContent="Solicitação enviada! A administração fará a conferência manual.";e.currentTarget.reset();watchRequests();}catch(err){console.error(err);m.textContent=err.code==="permission-denied"?"O Firestore ainda não permite esse tipo de solicitação. Publique as regras específicas antes de usar.":"Não foi possível enviar. Tente novamente.";}}
+async function loadProfile(user){currentUser=user;let username=user.email?.replace(/@login\.apexbet\.invalid$/i,"")||"Usuário";try{const snap=await getDoc(doc(db,"users",user.uid));if(snap.exists()&&snap.data().username)username=snap.data().username;const id=await allocateAccountNumber(user.uid,username);currentUsername=username;$("#profile-username").textContent=username;$("#profile-id").textContent=id;$("#side-username").textContent=username;$("#side-id").textContent="ID da conta: "+id;$("#avatar").textContent=username.charAt(0).toUpperCase();$("#session-label").textContent=username;$("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#my-requests-panel").classList.remove("hidden");loadActivity();watchPoints();watchRequests();showPage("home");}catch(e){console.error(e);$("#login-message").textContent=errorText(e);}}
 let registrationInProgress=false;
-$("#signup-form").addEventListener("submit",async e=>{
- e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),pw=f.get("password"),m=$("#signup-message");
- if(!usernameOk(u)){m.textContent="Use 3 a 24 caracteres: letras minúsculas, números ou _.";return;}
- m.textContent="Criando conta...";registrationInProgress=true;let cred=null;
- try{
-  cred=await createUserWithEmailAndPassword(auth,internalEmail(u),pw);
-  await runTransaction(db,async tx=>{
-   const ur=doc(db,"usernames",u),pr=doc(db,"users",cred.user.uid),cr=doc(db,"metadata","accountCounter");
-   const us=await tx.get(ur),cs=await tx.get(cr);if(us.exists())throw new Error("Esse nome de usuário já está em uso.");
-   const next=(cs.exists()?Number(cs.data().count)||0:0)+1;
-   tx.set(cr,{count:next});tx.set(ur,{uid:cred.user.uid,username:u,createdAt:serverTimestamp()});
-   tx.set(pr,{username:u,accountNumber:next,createdAt:serverTimestamp()});
-  });
-  m.textContent="Conta criada com sucesso!";e.currentTarget.reset();await loadProfile(cred.user);
- }catch(err){if(cred?.user){try{await cred.user.delete();}catch(_){}}m.textContent=errorText(err);}
- finally{registrationInProgress=false;}
-});
-$("#login-form").addEventListener("submit",async e=>{
- e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),m=$("#login-message");
- if(!usernameOk(u)){m.textContent="Confira o nome de usuário.";return;}
- m.textContent="Verificando...";
- try{await signInWithEmailAndPassword(auth,internalEmail(u),f.get("password"));m.textContent="";}
- catch(err){m.textContent=errorText(err);}
-});
-onAuthStateChanged(auth,async user=>{
- if(registrationInProgress)return;
- if(!user){stopListeners();currentUser=null;$("#auth-panel").classList.remove("hidden");$("#profile-panel").classList.add("hidden");$("#wallet-panel").classList.add("hidden");$("#admin-panel").classList.add("hidden");$("#session-label").textContent="Visitante";$("#home-user").textContent="Entre na sua conta para ver suas informações.";$("#home-balance").textContent="—";return;}
- await loadProfile(user);
-});
+$("#signup-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),pw=f.get("password"),m=$("#signup-message");if(!usernameOk(u)){m.textContent="Use 3 a 24 caracteres: letras minúsculas, números ou _.";return;}m.textContent="Criando conta...";registrationInProgress=true;let cred=null;try{cred=await createUserWithEmailAndPassword(auth,internalEmail(u),pw);await runTransaction(db,async tx=>{const ur=doc(db,"usernames",u),pr=doc(db,"users",cred.user.uid),cr=doc(db,"metadata","accountCounter");const us=await tx.get(ur),cs=await tx.get(cr);if(us.exists())throw new Error("Esse nome de usuário já está em uso.");const next=(cs.exists()?Number(cs.data().count)||0:0)+1;tx.set(cr,{count:next});tx.set(ur,{uid:cred.user.uid,username:u,createdAt:serverTimestamp()});tx.set(pr,{username:u,accountNumber:next,createdAt:serverTimestamp()});});m.textContent="Conta criada com sucesso!";e.currentTarget.reset();await loadProfile(cred.user);}catch(err){if(cred?.user){try{await cred.user.delete();}catch(_){}}m.textContent=errorText(err);}finally{registrationInProgress=false;}});
+$("#login-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),m=$("#login-message");if(!usernameOk(u)){m.textContent="Confira o nome de usuário.";return;}m.textContent="Verificando...";try{await signInWithEmailAndPassword(auth,internalEmail(u),f.get("password"));m.textContent="";}catch(err){m.textContent=errorText(err);}});
+onAuthStateChanged(auth,async user=>{if(registrationInProgress)return;if(!user){if(stopOwnRequests)stopOwnRequests();if(stopAdminRequests)stopAdminRequests();if(pointsUnsub)pointsUnsub();$("#my-requests-panel").classList.add("hidden");$("#admin-panel").classList.add("hidden");currentUser=null;activity=[];$("#auth-panel").classList.remove("hidden");$("#profile-panel").classList.add("hidden");$("#session-label").textContent="Visitante";$("#side-username").textContent="Visitante";$("#side-id").textContent="Entre na sua conta";$("#avatar").textContent="A";$("#main-balance").textContent="0";$("#side-balance").textContent="0";$("#recent-history").innerHTML='<div class="empty">Entre na sua conta para visualizar suas atividades.</div>';showPage("home");return;}await loadProfile(user);});
 $("#logout").onclick=()=>signOut(auth);
-
-async function submitWalletRequest(form,type,msgSelector){
- const amount=Number(new FormData(form).get("amount"));
- if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){showMessage(msgSelector,"Informe uma quantidade inteira entre 1 e 1.000.000.");return;}
- try{showMessage(msgSelector,"Enviando...");const result=await createWalletRequest({type,amount});showMessage(msgSelector,`Solicitação enviada. Código: ${result.data.requestId}`);form.reset();}
- catch(e){showMessage(msgSelector,errorText(e));}
-}
-$("#add-request-form").onsubmit=e=>{e.preventDefault();submitWalletRequest(e.currentTarget,"add","#add-message");};
-$("#withdraw-request-form").onsubmit=e=>{e.preventDefault();submitWalletRequest(e.currentTarget,"withdraw","#withdraw-message");};
-$("#transfer-form").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.currentTarget),targetAccountNumber=Number(f.get("targetAccountNumber")),amount=Number(f.get("amount"));
- if(!Number.isSafeInteger(targetAccountNumber)||targetAccountNumber<1||!Number.isSafeInteger(amount)||amount<1||amount>1000000){showMessage("#transfer-message","Confira o ID e a quantidade informados.");return;}
- try{showMessage("#transfer-message","Processando transferência...");const r=await transferCredits({targetAccountNumber,amount});showMessage("#transfer-message",`Transferência concluída. Código: ${r.data.transferId}`);e.currentTarget.reset();}
- catch(err){showMessage("#transfer-message",errorText(err));}
-};
-
-$("#spin").onclick=()=>{const c=Math.random()<.5?"VERMELHO":"PRETO";$("#roulette-result").textContent=`Resultado: ${c}`;};
-let hand=[],playing=false;
-const card=()=>{const n=Math.floor(Math.random()*13)+1,s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];return{n,s,label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n};};
-const val=c=>c.n===1?11:Math.min(c.n,10);
-const total=()=>{let t=hand.reduce((a,c)=>a+val(c),0),aces=hand.filter(c=>c.n===1).length;while(t>21&&aces-->0)t-=10;return t;};
-function render(){ $("#cards").innerHTML=hand.map(c=>`<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`).join("");}
-function finish(msg){playing=false;$("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;$("#hit").classList.add("hidden");$("#stand").classList.add("hidden");}
-$("#deal").onclick=()=>{hand=[card(),card()];playing=true;render();$("#cards-result").textContent=`Sua pontuação: ${total()}`;$("#hit").classList.remove("hidden");$("#stand").classList.remove("hidden");if(total()===21)finish("21!");};
-$("#hit").onclick=()=>{if(!playing)return;hand.push(card());render();if(total()>21)finish("Passou de 21.");else $("#cards-result").textContent=`Sua pontuação: ${total()}`;};
-$("#stand").onclick=()=>{if(playing)finish("Rodada encerrada.");};
+function addActivity(title,detail){if(!currentUser)return;const item={title,detail,date:new Date().toLocaleString("pt-BR")};activity.unshift(item);activity=activity.slice(0,50);try{localStorage.setItem("apex_activity_"+currentUser.uid,JSON.stringify(activity));}catch{}renderActivity();}
+$("#spin").onclick=()=>{$("#roulette-result").textContent="Resultado: "+(Math.random()<.5?"VERMELHO":"PRETO")+" · sem alteração de pontos";if(currentUser)addActivity("Jogo do Pato","Partida recreativa");};
+let hand=[],playing=false;const card=()=>{const n=Math.floor(Math.random()*13)+1,s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];return{n,s,label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n};};const val=c=>c.n===1?11:Math.min(c.n,10);const total=()=>{let t=hand.reduce((a,c)=>a+val(c),0),aces=hand.filter(c=>c.n===1).length;while(t>21&&aces-->0)t-=10;return t;};function renderCards(){$("#cards").innerHTML=hand.map(c=>`<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`).join("");}function finish(msg){playing=false;$("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;$("#hit").classList.add("hidden");$("#stand").classList.add("hidden");if(currentUser)addActivity("Jogo da Caveira","Partida recreativa");}
+$("#deal").onclick=()=>{hand=[card(),card()];playing=true;renderCards();$("#cards-result").textContent=`Sua pontuação: ${total()}`;$("#hit").classList.remove("hidden");$("#stand").classList.remove("hidden");if(total()===21)finish("21!");};
+$("#hit").onclick=()=>{if(!playing)return;hand.push(card());renderCards();if(total()>21)finish("Passou de 21.");else $("#cards-result").textContent=`Sua pontuação: ${total()}`;};$("#stand").onclick=()=>{if(playing)finish("Rodada encerrada.");};
 showPage("home");
 </script>
 </body>
-</html>
+  </html>
