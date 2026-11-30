@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -74,15 +75,106 @@ function usernameOk(u){return /^[a-z0-9_]{3,24}$/.test(u);}
 function errorText(e){const code=e?.code||"";if(code.includes("email-already-in-use"))return"Esse nome de usuário já está em uso.";if(code.includes("invalid-credential")||code.includes("user-not-found")||code.includes("wrong-password"))return"Nome de usuário ou senha incorretos.";if(code.includes("weak-password"))return"A senha deve ter pelo menos 8 caracteres.";if(code.includes("operation-not-allowed"))return"Ative o método E-mail/senha no Firebase Authentication.";if(code.includes("auth/network-request-failed"))return"Falha de conexão. Verifique sua internet.";return e?.message||"Ocorreu um erro. Verifique a configuração do Firebase.";}
 $("#signup-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),pw=f.get("password"),m=$("#signup-message");if(!configured){m.textContent="Configure primeiro o Firebase no código.";return;}if(!usernameOk(u)){m.textContent="Use 3 a 24 caracteres: letras minúsculas, números ou _.";return;}m.textContent="Criando conta...";let cred=null;try{cred=await createUserWithEmailAndPassword(auth,internalEmail(u),pw);await runTransaction(db,async tx=>{const ref=doc(db,"usernames",u);const snap=await tx.get(ref);if(snap.exists())throw new Error("Esse nome de usuário já está em uso.");tx.set(ref,{uid:cred.user.uid,username:u,createdAt:serverTimestamp()});tx.set(doc(db,"users",cred.user.uid),{username:u,createdAt:serverTimestamp()});});m.textContent="Conta criada com sucesso.";e.currentTarget.reset();}catch(err){if(cred?.user){try{await cred.user.delete();}catch(_){}}m.textContent=errorText(err);}});
 $("#login-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),m=$("#login-message");if(!configured){m.textContent="Configure primeiro o Firebase no código.";return;}if(!usernameOk(u)){m.textContent="Confira o nome de usuário.";return;}m.textContent="Verificando...";try{await signInWithEmailAndPassword(auth,internalEmail(u),f.get("password"));m.textContent="";}catch(err){m.textContent=errorText(err);}});
-if(auth) onAuthStateChanged(auth,async user=>{if(!user){$("#auth-panel").classList.remove("hidden");$("#profile-panel").classList.add("hidden");$("#session-label").textContent="Visitante";$("#home-user").textContent="Visitante";return;}try{const snap=await getDoc(doc(db,"users",user.uid));const profile=snap.data()||{};$("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#profile-username").textContent=profile.username||"Usuário";$("#profile-id").textContent=user.uid;$("#session-label").textContent=profile.username||"Conta";$("#home-user").textContent=profile.username||"Conta";}catch(e){console.error(e);}});
+
+// Recuperação corrigida do nome de usuário.
+if(auth) onAuthStateChanged(auth, async user => {
+  if (!user) {
+    $("#auth-panel").classList.remove("hidden");
+    $("#profile-panel").classList.add("hidden");
+
+    $("#session-label").textContent = "Visitante";
+    $("#home-user").textContent = "Visitante";
+
+    return;
+  }
+
+  // Alternativa: recupera o nome do e-mail interno do Firebase.
+  let username = user.email
+    ?.replace(/@login\.apexbet\.invalid$/i, "") || "Usuário";
+
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+
+    if (snap.exists()) {
+      const profile = snap.data();
+
+      if (profile.username) {
+        username = profile.username;
+      }
+    }
+  } catch (error) {
+    console.error("Erro ao recuperar perfil:", error);
+  }
+
+  $("#auth-panel").classList.add("hidden");
+  $("#profile-panel").classList.remove("hidden");
+
+  $("#profile-username").textContent = username;
+  $("#profile-id").textContent = user.uid;
+
+  $("#session-label").textContent = username;
+  $("#home-user").textContent = username;
+});
+
 $("#logout").onclick=()=>auth&&signOut(auth);
-let turns=0;$("#spin").onclick=()=>{const c=Math.random()<.5?"VERMELHO":"PRETO";turns++;$("#roulette-result").textContent=`Resultado ${turns}: ${c}`;};
-let hand=[],playing=false;const card=()=>{const n=Math.floor(Math.random()*13)+1,s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];return{n,s,label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n};};const val=c=>c.n===1?11:Math.min(c.n,10);const total=()=>{let t=hand.reduce((a,c)=>a+val(c),0),aces=hand.filter(c=>c.n===1).length;while(t>21&&aces-->0)t-=10;return t;};
-function render(){ $("#cards").innerHTML=hand.map(c=>`<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`).join("");}
-function finish(msg){playing=false;$("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;$("#hit").classList.add("hidden");$("#stand").classList.add("hidden");}
-$("#deal").onclick=()=>{hand=[card(),card()];playing=true;render();$("#cards-result").textContent=`Sua pontuação: ${total()}`;$("#hit").classList.remove("hidden");$("#stand").classList.remove("hidden");if(total()===21)finish("21!");};
-$("#hit").onclick=()=>{if(!playing)return;hand.push(card());render();if(total()>21)finish("Passou de 21.");else $("#cards-result").textContent=`Sua pontuação: ${total()}`;};
-$("#stand").onclick=()=>{if(playing)finish("Rodada encerrada.");};
+
+let turns=0;
+$("#spin").onclick=()=>{
+  const c=Math.random()<.5?"VERMELHO":"PRETO";
+  turns++;
+  $("#roulette-result").textContent=`Resultado ${turns}: ${c}`;
+};
+
+let hand=[],playing=false;
+const card=()=>{
+  const n=Math.floor(Math.random()*13)+1,
+  s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];
+  return{n,s,label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n};
+};
+const val=c=>c.n===1?11:Math.min(c.n,10);
+const total=()=>{
+  let t=hand.reduce((a,c)=>a+val(c),0),
+  aces=hand.filter(c=>c.n===1).length;
+  while(t>21&&aces-->0)t-=10;
+  return t;
+};
+
+function render(){
+  $("#cards").innerHTML=hand.map(c=>
+    `<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`
+  ).join("");
+}
+
+function finish(msg){
+  playing=false;
+  $("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;
+  $("#hit").classList.add("hidden");
+  $("#stand").classList.add("hidden");
+}
+
+$("#deal").onclick=()=>{
+  hand=[card(),card()];
+  playing=true;
+  render();
+  $("#cards-result").textContent=`Sua pontuação: ${total()}`;
+  $("#hit").classList.remove("hidden");
+  $("#stand").classList.remove("hidden");
+  if(total()===21)finish("21!");
+};
+
+$("#hit").onclick=()=>{
+  if(!playing)return;
+  hand.push(card());
+  render();
+  if(total()>21)finish("Passou de 21.");
+  else $("#cards-result").textContent=`Sua pontuação: ${total()}`;
+};
+
+$("#stand").onclick=()=>{
+  if(playing)finish("Rodada encerrada.");
+};
+
 showPage("home");
 </script>
-</body></html>
+</body>
+</html>
