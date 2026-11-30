@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -21,8 +20,9 @@ nav{display:flex;gap:5px}.nav-item{color:#aaa;background:transparent;border:0;pa
 .section-title{margin-bottom:17px}.section-title h1{margin-bottom:5px}.games{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.game-card{background:var(--surface)}.game-art{height:130px;border-radius:9px;background:radial-gradient(circle,#3b1820,#111 70%);display:grid;place-items:center;color:var(--gold);font-size:58px}.cards-art{letter-spacing:10px}
 .result{margin-top:13px;padding:12px;background:#202020;border-radius:7px;color:var(--gold);font-size:12px;min-height:40px}.cards{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.playing-card{padding:12px 15px;background:#eee;color:#171717;border-radius:7px;font-size:20px;font-weight:800}.playing-card.red{color:#b71932}
 .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.auth-grid .panel{margin:0}label{display:block;color:#ccc;font-size:12px;margin:13px 0}input{display:block;width:100%;margin-top:7px;padding:12px;background:#090909;border:1px solid #393939;border-radius:6px;color:white;outline-color:var(--gold)}.message{min-height:18px;color:#e4b7be;font-size:12px}
+.wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}.wallet-balance{background:linear-gradient(120deg,rgba(197,29,53,.2),#171717);border:1px solid #54212b;border-radius:10px;padding:18px}.wallet-balance strong{font-size:30px;color:var(--gold)}.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wallet-form{border:1px solid var(--border);border-radius:10px;padding:17px;background:#151515}.wallet-form h3{margin:0 0 8px}.wallet-form button{margin-top:8px}.history-item,.request-item{padding:12px;border-bottom:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.history-item:last-child,.request-item:last-child{border-bottom:0}.positive{color:#79c98b}.negative{color:#e58b98}.muted{color:var(--muted);font-size:12px}.admin-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-list{border:1px solid var(--border);border-radius:10px;padding:14px;background:#151515;min-width:0}.request-actions{display:flex;gap:6px;margin-top:8px}.request-actions button{padding:7px 10px;font-size:10px}
 footer{display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:25px;padding:17px 0 25px;color:#777;font-size:9px}footer span{color:var(--gold)}
-@media(max-width:700px){.page{width:calc(100% - 26px)}.header{min-height:70px;flex-wrap:wrap;padding:10px 0}.brand b{display:none}.nav-item{padding:9px 8px;font-size:10px}.hero,.games,.auth-grid{grid-template-columns:1fr}.view{padding-top:19px}}
+@media(max-width:700px){.page{width:calc(100% - 26px)}.header{min-height:70px;flex-wrap:wrap;padding:10px 0}.brand b{display:none}.nav-item{padding:9px 8px;font-size:10px}.hero,.games,.auth-grid,.wallet-grid,.wallet-actions,.admin-columns{grid-template-columns:1fr}.view{padding-top:19px}}
 </style>
 </head>
 <body>
@@ -31,9 +31,9 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--bor
 <nav aria-label="Navegação"><button class="nav-item active" data-page="home">Início</button><button class="nav-item" data-page="games">Jogos</button><button class="nav-item" data-page="account">Conta</button></nav><div id="session-label">Visitante</div></header>
 <main>
 <section id="home" class="view">
-<div class="hero"><div class="hero-main"><div class="eyebrow">BEM-VINDO À</div><h1>APEXBET</h1><p class="hero-copy">Aqui iremos mudar sua vida!</p><button class="primary" id="bapostar">Apostar</button></div>
-<aside class="hero-side"><div><b>Saldo</b><div class="eyebrow">CONTA</div></div><strong id="home-user">Visitante</strong><span class="muted">Entre na sua conta para ver suas informações.</span><button class="secondary" id="home-account">Acessar conta</button></aside></div>
-<div class="panel"><h2>Bem-vindo à APEXBET</h2><p>Explore os minijogos recreativos disponíveis.</p></div>
+<div class="hero"><div class="hero-main"><div class="eyebrow">BEM-VINDO À</div><h1>APEXBET</h1><p class="hero-copy">Entretenimento e créditos virtuais.</p><button class="primary" id="bapostar">Ver jogos</button></div>
+<aside class="hero-side"><div><b>Saldo virtual</b><div class="eyebrow">CRÉDITOS APEX</div></div><strong id="home-balance">—</strong><span class="muted" id="home-user">Entre na sua conta para ver suas informações.</span><button class="secondary" id="home-account">Acessar conta</button></aside></div>
+<div class="panel"><h2>Bem-vindo à APEXBET</h2><p>Explore os minijogos recreativos disponíveis. Os créditos são virtuais, sem valor monetário, sem apostas e sem prêmios.</p></div>
 </section>
 <section id="games" class="view hidden"><div class="section-title"><small>ÁREA DE ENTRETENIMENTO</small><h1>Jogos</h1><p>Minijogos recreativos, sem apostas, compras ou prêmios.</p></div>
 <div class="games">
@@ -45,16 +45,33 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--bor
 <form id="login-form" class="panel"><h2>Entrar</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><button class="primary">Entrar</button><p class="message" id="login-message"></p></form>
 <form id="signup-form" class="panel"><h2>Criar conta</h2><label>Nome de usuário<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label><label>Senha<input name="password" type="password" required minlength="8" autocomplete="new-password"></label><button class="primary">Cadastrar</button><p class="message" id="signup-message"></p><small style="color:#888">Use um nome exclusivo. A senha deve ter ao menos 8 caracteres.</small></form></div>
 <div id="profile-panel" class="panel hidden"><h2>Informações da conta</h2><p>Nome de usuário: <b id="profile-username"></b></p><p>ID da conta: <b id="profile-id"></b></p><button class="secondary" id="logout">Sair da conta</button></div>
+<div id="wallet-panel" class="panel hidden" style="margin-top:16px">
+  <h2>Carteira de créditos virtuais</h2><p>Créditos exclusivos da APEXBET. Não possuem valor monetário e não podem ser convertidos em dinheiro ou moeda de outros jogos.</p>
+  <div class="wallet-balance"><div class="eyebrow">SALDO DISPONÍVEL</div><strong id="wallet-balance">0</strong><div class="muted">Créditos APEX</div></div>
+  <div class="wallet-grid">
+    <form id="add-request-form" class="wallet-form"><h3>Solicitar créditos</h3><p>Envie uma solicitação para análise administrativa.</p><label>Quantidade<input name="amount" type="number" min="1" max="1000000" step="1" required></label><button class="primary">Enviar solicitação</button><p class="message" id="add-message"></p></form>
+    <form id="withdraw-request-form" class="wallet-form"><h3>Solicitar retirada</h3><p>A solicitação será analisada. A quantidade será debitada apenas se aprovada e houver saldo disponível.</p><label>Quantidade<input name="amount" type="number" min="1" max="1000000" step="1" required></label><button class="primary">Enviar solicitação</button><p class="message" id="withdraw-message"></p></form>
+  </div>
+  <form id="transfer-form" class="wallet-form" style="margin-top:14px"><h3>Transferir créditos</h3><p>Transferência automática entre contas APEXBET.</p><label>ID da conta destinatária<input name="targetAccountNumber" type="number" min="1" step="1" required></label><label>Quantidade<input name="amount" type="number" min="1" max="1000000" step="1" required></label><button class="primary">Transferir</button><p class="message" id="transfer-message"></p></form>
+  <div class="wallet-form" style="margin-top:14px"><h3>Extrato</h3><div id="wallet-history" class="muted">Carregando extrato...</div></div>
+</div>
+<div id="admin-panel" class="panel hidden" style="margin-top:16px">
+  <h2>Painel administrativo</h2><p>Acesso restrito à conta administrativa autorizada.</p>
+  <div class="admin-columns">
+    <div class="admin-list"><h3>Solicitações de créditos</h3><div id="admin-add-list" class="muted">Carregando...</div></div>
+    <div class="admin-list"><h3>Solicitações de retirada</h3><div id="admin-withdraw-list" class="muted">Carregando...</div></div>
+  </div>
+</div>
 </section>
-</main><footer><span>Site oficial da APEXBET</span><span>Surn Morvek</span></footer>
+</main><footer><span>APEXBET · créditos virtuais</span><span>Entretenimento recreativo</span></footer>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,runTransaction,serverTimestamp,collection,query,orderBy,limit,onSnapshot,where} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
-// Configuração do projeto Firebase APEXBET.
 const firebaseConfig = {
   apiKey: "AIzaSyByYIT4awnXTgIhlB-xDQF7FMzhS1Qt79Y",
   authDomain: "apexbet-34128.firebaseapp.com",
@@ -64,397 +81,137 @@ const firebaseConfig = {
   appId: "1:425837849319:web:b6c496c28f1b41b30fd042",
   measurementId: "G-VYSN1YGLZT"
 };
-
-const configured = true;
-let auth=null,db=null;
-
-if(configured){
-  const app=initializeApp(firebaseConfig);
-  auth=getAuth(app);
-  db=getFirestore(app);
-}
-
+const ADMIN_UID="vceiCD7LFfV0HdjHL1Sgbs0mv242";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),functions=getFunctions(app);
+const createWalletRequest=httpsCallable(functions,"createWalletRequest");
+const transferCredits=httpsCallable(functions,"transferCredits");
+const adminReviewRequest=httpsCallable(functions,"adminReviewRequest");
 const $=s=>document.querySelector(s);
+let stopWallet=null,stopHistory=null,stopAddRequests=null,stopWithdrawRequests=null,currentUser=null;
 
-function showPage(page){
-  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==page));
-  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-}
-
+function showPage(page){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==page));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-$("#bapostar").onclick=()=>showPage("games");
-$("#home-account").onclick=()=>showPage("account");
-
+$("#bapostar").onclick=()=>showPage("games");$("#home-account").onclick=()=>showPage("account");
 const internalEmail=username=>username.toLowerCase()+"@login.apexbet.invalid";
-
-function usernameOk(u){
-  return /^[a-z0-9_]{3,24}$/.test(u);
-}
-
-function errorText(e){
-  const code=e?.code||"";
-
-  if(code.includes("email-already-in-use"))return"Esse nome de usuário já está em uso.";
-  if(code.includes("invalid-credential")||code.includes("user-not-found")||code.includes("wrong-password"))return"Nome de usuário ou senha incorretos.";
-  if(code.includes("weak-password"))return"A senha deve ter pelo menos 8 caracteres.";
-  if(code.includes("operation-not-allowed"))return"Ative o método E-mail/senha no Firebase Authentication.";
-  if(code.includes("auth/network-request-failed"))return"Falha de conexão. Verifique sua internet.";
-  if(code.includes("permission-denied"))return"Sem permissão no Firestore. Verifique as regras de acesso.";
-
-  return e?.message||"Ocorreu um erro. Verifique a configuração do Firebase.";
-}
-
-// CONTADOR DE IDS
+function usernameOk(u){return /^[a-z0-9_]{3,24}$/.test(u);}
+function errorText(e){const c=e?.code||"";if(c.includes("email-already-in-use"))return"Esse nome de usuário já está em uso.";if(c.includes("invalid-credential")||c.includes("user-not-found")||c.includes("wrong-password"))return"Nome de usuário ou senha incorretos.";if(c.includes("weak-password"))return"A senha deve ter pelo menos 8 caracteres.";if(c.includes("operation-not-allowed"))return"Ative E-mail/senha no Firebase Authentication.";if(c.includes("permission-denied"))return"Sem permissão no Firestore. Confira as regras.";return e?.message||"Ocorreu um erro. Confira se as funções do Firebase foram publicadas.";}
 
 async function allocateAccountNumber(uid,username){
-
-  const userRef=doc(db,"users",uid);
-  const counterRef=doc(db,"metadata","accountCounter");
-
-  return await runTransaction(db,async tx=>{
-
-    const userSnap=await tx.get(userRef);
-    const counterSnap=await tx.get(counterRef);
-
-    // Se já possui ID, mantém o número original.
-    if(userSnap.exists()){
-      const profile=userSnap.data();
-
-      if(Number.isInteger(profile.accountNumber)&&profile.accountNumber>0){
-        return profile.accountNumber;
-      }
-    }
-
-    // Busca o último número utilizado.
-    const currentCount=counterSnap.exists()
-      ? Number(counterSnap.data().count)||0
-      : 0;
-
-    const nextNumber=currentCount+1;
-
-    // Atualiza o contador geral.
-    tx.set(counterRef,{
-      count:nextNumber
-    });
-
-    // Salva o número no perfil do usuário.
-    tx.set(userRef,{
-      username:username,
-      accountNumber:nextNumber,
-      createdAt:serverTimestamp()
-    },{merge:true});
-
-    return nextNumber;
-
-  });
-
+ const userRef=doc(db,"users",uid),counterRef=doc(db,"metadata","accountCounter");
+ return await runTransaction(db,async tx=>{
+  const userSnap=await tx.get(userRef),counterSnap=await tx.get(counterRef);
+  if(userSnap.exists()){const n=userSnap.data().accountNumber;if(Number.isInteger(n)&&n>0)return n;}
+  const current=counterSnap.exists()?Number(counterSnap.data().count)||0:0,next=current+1;
+  tx.set(counterRef,{count:next});
+  tx.set(userRef,{username,accountNumber:next,createdAt:serverTimestamp()},{merge:true});
+  return next;
+ });
 }
-
-// EXIBIÇÃO DO PERFIL
-
+function stopListeners(){[stopWallet,stopHistory,stopAddRequests,stopWithdrawRequests].forEach(fn=>{if(fn)fn();});stopWallet=stopHistory=stopAddRequests=stopWithdrawRequests=null;}
+function fmt(n){return Number(n||0).toLocaleString("pt-BR");}
+function showMessage(selector,msg){$(selector).textContent=msg;}
+function startWallet(user){
+ stopListeners();
+ const walletRef=doc(db,"wallets",user.uid);
+ stopWallet=onSnapshot(walletRef,s=>{const balance=s.exists()?s.data().balance||0:0;$("#wallet-balance").textContent=fmt(balance);$("#home-balance").textContent=fmt(balance);},e=>console.error(e));
+ const histQ=query(collection(db,"wallets",user.uid,"transactions"),orderBy("createdAt","desc"),limit(20));
+ stopHistory=onSnapshot(histQ,s=>{
+  const el=$("#wallet-history");
+  if(s.empty){el.textContent="Nenhuma movimentação registrada.";return;}
+  el.innerHTML=s.docs.map(d=>{const x=d.data(),positive=x.direction==="in";return `<div class="history-item"><span>${escapeHtml(x.description||x.type||"Movimentação")}<br><small>${escapeHtml(d.id)}</small></span><b class="${positive?"positive":"negative"}">${positive?"+":"−"}${fmt(x.amount)}</b></div>`;}).join("");
+ },e=>{$("#wallet-history").textContent="Não foi possível carregar o extrato.";console.error(e);});
+ if(user.uid===ADMIN_UID)startAdminLists();
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function startAdminLists(){
+ const makeList=(type,selector)=>{
+  const q=query(collection(db,"walletRequests"),where("type","==",type),where("status","==","pending"),orderBy("createdAt","asc"));
+  return onSnapshot(q,s=>{
+   const el=$(selector);
+   if(s.empty){el.textContent="Nenhuma solicitação pendente.";return;}
+   el.innerHTML=s.docs.map(d=>{const x=d.data();return `<div class="request-item"><div><b>${fmt(x.amount)} créditos</b><br><span>${escapeHtml(x.username||"Conta")} · ID ${escapeHtml(x.accountNumber||"?")}</span><br><small>${escapeHtml(d.id)}</small></div><div class="request-actions"><button class="primary" data-approve="${d.id}">Aprovar</button><button class="secondary" data-reject="${d.id}">Recusar</button></div></div>`;}).join("");
+   el.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>review(b.dataset.approve,"approve"));
+   el.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>review(b.dataset.reject,"reject"));
+  },e=>{console.error(e);$(selector).textContent="Falha ao carregar solicitações.";});
+ };
+ stopAddRequests=makeList("add"," #admin-add-list".trim());
+ stopWithdrawRequests=makeList("withdraw","#admin-withdraw-list");
+}
+async function review(requestId,decision){
+ try{await adminReviewRequest({requestId,decision});}
+ catch(e){alert(errorText(e));}
+}
 async function loadProfile(user){
-
-  let username=user.email
-    ?.replace(/@login\.apexbet\.invalid$/i,"")||"Usuário";
-
-  try{
-
-    const userSnap=await getDoc(doc(db,"users",user.uid));
-
-    if(userSnap.exists()&&userSnap.data().username){
-      username=userSnap.data().username;
-    }
-
-    const accountNumber=await allocateAccountNumber(user.uid,username);
-
-    $("#auth-panel").classList.add("hidden");
-    $("#profile-panel").classList.remove("hidden");
-
-    $("#profile-username").textContent=username;
-    $("#profile-id").textContent=accountNumber;
-
-    $("#session-label").textContent=username;
-    $("#home-user").textContent=username;
-
-  }catch(error){
-
-    console.error("Erro ao carregar perfil:",error);
-
-    $("#profile-id").textContent="Indisponível";
-    $("#profile-username").textContent=username;
-
-    $("#auth-panel").classList.add("hidden");
-    $("#profile-panel").classList.remove("hidden");
-
-    $("#session-label").textContent=username;
-    $("#home-user").textContent=username;
-
-  }
-
+ currentUser=user;
+ let username=user.email?.replace(/@login\.apexbet\.invalid$/i,"")||"Usuário",accountNumber="Indisponível";
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(snap.exists()&&snap.data().username)username=snap.data().username;
+  accountNumber=await allocateAccountNumber(user.uid,username);
+  $("#profile-username").textContent=username;$("#profile-id").textContent=accountNumber;
+  $("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#wallet-panel").classList.remove("hidden");
+  $("#session-label").textContent=username;$("#home-user").textContent=username;startWallet(user);
+  const isAdmin=user.uid===ADMIN_UID;$("#admin-panel").classList.toggle("hidden",!isAdmin);
+ }catch(e){console.error(e);$("#profile-username").textContent=username;$("#profile-id").textContent=accountNumber;$("#auth-panel").classList.add("hidden");$("#profile-panel").classList.remove("hidden");$("#wallet-panel").classList.add("hidden");$("#admin-panel").classList.add("hidden");$("#session-label").textContent=username;$("#home-user").textContent=username;}
 }
-
-// CONTROLE PARA EVITAR DUPLICAÇÃO DURANTE O CADASTRO.
 let registrationInProgress=false;
-
-// CADASTRO
-
 $("#signup-form").addEventListener("submit",async e=>{
-
-  e.preventDefault();
-
-  const f=new FormData(e.currentTarget);
-  const u=String(f.get("username")).trim().toLowerCase();
-  const pw=f.get("password");
-  const m=$("#signup-message");
-
-  if(!configured){
-    m.textContent="Configure primeiro o Firebase no código.";
-    return;
-  }
-
-  if(!usernameOk(u)){
-    m.textContent="Use 3 a 24 caracteres: letras minúsculas, números ou _.";
-    return;
-  }
-
-  m.textContent="Criando conta...";
-  registrationInProgress=true;
-
-  let cred=null;
-
-  try{
-
-    cred=await createUserWithEmailAndPassword(auth,internalEmail(u),pw);
-
-    // Nome, perfil e ID são registrados juntos.
-    await runTransaction(db,async tx=>{
-
-      const usernameRef=doc(db,"usernames",u);
-      const userRef=doc(db,"users",cred.user.uid);
-      const counterRef=doc(db,"metadata","accountCounter");
-
-      const usernameSnap=await tx.get(usernameRef);
-      const counterSnap=await tx.get(counterRef);
-
-      if(usernameSnap.exists()){
-        throw new Error("Esse nome de usuário já está em uso.");
-      }
-
-      const currentCount=counterSnap.exists()
-        ? Number(counterSnap.data().count)||0
-        : 0;
-
-      const nextNumber=currentCount+1;
-
-      tx.set(counterRef,{
-        count:nextNumber
-      });
-
-      tx.set(usernameRef,{
-        uid:cred.user.uid,
-        username:u,
-        createdAt:serverTimestamp()
-      });
-
-      tx.set(userRef,{
-        username:u,
-        accountNumber:nextNumber,
-        createdAt:serverTimestamp()
-      });
-
-    });
-
-    registrationInProgress=false;
-
-    m.textContent="Conta criada com sucesso!";
-    e.currentTarget.reset();
-
-    // Mostra o perfil com o número recém-criado.
-    await loadProfile(cred.user);
-
-  }catch(err){
-
-    registrationInProgress=false;
-
-    if(cred?.user){
-      try{
-        await cred.user.delete();
-      }catch(_){}
-    }
-
-    m.textContent=errorText(err);
-
-  }
-
-});
-
-// LOGIN
-
-$("#login-form").addEventListener("submit",async e=>{
-
-  e.preventDefault();
-
-  const f=new FormData(e.currentTarget);
-  const u=String(f.get("username")).trim().toLowerCase();
-  const m=$("#login-message");
-
-  if(!configured){
-    m.textContent="Configure primeiro o Firebase no código.";
-    return;
-  }
-
-  if(!usernameOk(u)){
-    m.textContent="Confira o nome de usuário.";
-    return;
-  }
-
-  m.textContent="Verificando...";
-
-  try{
-
-    await signInWithEmailAndPassword(auth,internalEmail(u),f.get("password"));
-    m.textContent="";
-
-  }catch(err){
-
-    m.textContent=errorText(err);
-
-  }
-
-});
-
-// RECUPERAÇÃO AUTOMÁTICA DA SESSÃO
-
-if(auth){
-
-  onAuthStateChanged(auth,async user=>{
-
-    if(registrationInProgress)return;
-
-    if(!user){
-
-      $("#auth-panel").classList.remove("hidden");
-      $("#profile-panel").classList.add("hidden");
-
-      $("#session-label").textContent="Visitante";
-      $("#home-user").textContent="Visitante";
-
-      return;
-    }
-
-    await loadProfile(user);
-
+ e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),pw=f.get("password"),m=$("#signup-message");
+ if(!usernameOk(u)){m.textContent="Use 3 a 24 caracteres: letras minúsculas, números ou _.";return;}
+ m.textContent="Criando conta...";registrationInProgress=true;let cred=null;
+ try{
+  cred=await createUserWithEmailAndPassword(auth,internalEmail(u),pw);
+  await runTransaction(db,async tx=>{
+   const ur=doc(db,"usernames",u),pr=doc(db,"users",cred.user.uid),cr=doc(db,"metadata","accountCounter");
+   const us=await tx.get(ur),cs=await tx.get(cr);if(us.exists())throw new Error("Esse nome de usuário já está em uso.");
+   const next=(cs.exists()?Number(cs.data().count)||0:0)+1;
+   tx.set(cr,{count:next});tx.set(ur,{uid:cred.user.uid,username:u,createdAt:serverTimestamp()});
+   tx.set(pr,{username:u,accountNumber:next,createdAt:serverTimestamp()});
   });
+  m.textContent="Conta criada com sucesso!";e.currentTarget.reset();await loadProfile(cred.user);
+ }catch(err){if(cred?.user){try{await cred.user.delete();}catch(_){}}m.textContent=errorText(err);}
+ finally{registrationInProgress=false;}
+});
+$("#login-form").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget),u=String(f.get("username")).trim().toLowerCase(),m=$("#login-message");
+ if(!usernameOk(u)){m.textContent="Confira o nome de usuário.";return;}
+ m.textContent="Verificando...";
+ try{await signInWithEmailAndPassword(auth,internalEmail(u),f.get("password"));m.textContent="";}
+ catch(err){m.textContent=errorText(err);}
+});
+onAuthStateChanged(auth,async user=>{
+ if(registrationInProgress)return;
+ if(!user){stopListeners();currentUser=null;$("#auth-panel").classList.remove("hidden");$("#profile-panel").classList.add("hidden");$("#wallet-panel").classList.add("hidden");$("#admin-panel").classList.add("hidden");$("#session-label").textContent="Visitante";$("#home-user").textContent="Entre na sua conta para ver suas informações.";$("#home-balance").textContent="—";return;}
+ await loadProfile(user);
+});
+$("#logout").onclick=()=>signOut(auth);
 
+async function submitWalletRequest(form,type,msgSelector){
+ const amount=Number(new FormData(form).get("amount"));
+ if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){showMessage(msgSelector,"Informe uma quantidade inteira entre 1 e 1.000.000.");return;}
+ try{showMessage(msgSelector,"Enviando...");const result=await createWalletRequest({type,amount});showMessage(msgSelector,`Solicitação enviada. Código: ${result.data.requestId}`);form.reset();}
+ catch(e){showMessage(msgSelector,errorText(e));}
 }
-
-// SAIR DA CONTA
-
-$("#logout").onclick=()=>auth&&signOut(auth);
-
-// JOGO DO PATO
-
-let turns=0;
-
-$("#spin").onclick=()=>{
-
-  const c=Math.random()<.5?"VERMELHO":"PRETO";
-
-  turns++;
-
-  $("#roulette-result").textContent=`Resultado ${turns}: ${c}`;
-
+$("#add-request-form").onsubmit=e=>{e.preventDefault();submitWalletRequest(e.currentTarget,"add","#add-message");};
+$("#withdraw-request-form").onsubmit=e=>{e.preventDefault();submitWalletRequest(e.currentTarget,"withdraw","#withdraw-message");};
+$("#transfer-form").onsubmit=async e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget),targetAccountNumber=Number(f.get("targetAccountNumber")),amount=Number(f.get("amount"));
+ if(!Number.isSafeInteger(targetAccountNumber)||targetAccountNumber<1||!Number.isSafeInteger(amount)||amount<1||amount>1000000){showMessage("#transfer-message","Confira o ID e a quantidade informados.");return;}
+ try{showMessage("#transfer-message","Processando transferência...");const r=await transferCredits({targetAccountNumber,amount});showMessage("#transfer-message",`Transferência concluída. Código: ${r.data.transferId}`);e.currentTarget.reset();}
+ catch(err){showMessage("#transfer-message",errorText(err));}
 };
 
-// JOGO DA CAVEIRA
-
+$("#spin").onclick=()=>{const c=Math.random()<.5?"VERMELHO":"PRETO";$("#roulette-result").textContent=`Resultado: ${c}`;};
 let hand=[],playing=false;
-
-const card=()=>{
-
-  const n=Math.floor(Math.random()*13)+1;
-  const s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];
-
-  return{
-    n,
-    s,
-    label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n
-  };
-
-};
-
+const card=()=>{const n=Math.floor(Math.random()*13)+1,s=["♠","♥","♦","♣"][Math.floor(Math.random()*4)];return{n,s,label:n===1?"A":n===11?"J":n===12?"Q":n===13?"K":n};};
 const val=c=>c.n===1?11:Math.min(c.n,10);
-
-const total=()=>{
-
-  let t=hand.reduce((a,c)=>a+val(c),0);
-  let aces=hand.filter(c=>c.n===1).length;
-
-  while(t>21&&aces-->0)t-=10;
-
-  return t;
-
-};
-
-function render(){
-
-  $("#cards").innerHTML=hand.map(c=>
-    `<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`
-  ).join("");
-
-}
-
-function finish(msg){
-
-  playing=false;
-
-  $("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;
-
-  $("#hit").classList.add("hidden");
-  $("#stand").classList.add("hidden");
-
-}
-
-$("#deal").onclick=()=>{
-
-  hand=[card(),card()];
-  playing=true;
-
-  render();
-
-  $("#cards-result").textContent=`Sua pontuação: ${total()}`;
-
-  $("#hit").classList.remove("hidden");
-  $("#stand").classList.remove("hidden");
-
-  if(total()===21)finish("21!");
-
-};
-
-$("#hit").onclick=()=>{
-
-  if(!playing)return;
-
-  hand.push(card());
-  render();
-
-  if(total()>21){
-    finish("Passou de 21.");
-  }else{
-    $("#cards-result").textContent=`Sua pontuação: ${total()}`;
-  }
-
-};
-
-$("#stand").onclick=()=>{
-
-  if(playing)finish("Rodada encerrada.");
-
-};
-
+const total=()=>{let t=hand.reduce((a,c)=>a+val(c),0),aces=hand.filter(c=>c.n===1).length;while(t>21&&aces-->0)t-=10;return t;};
+function render(){ $("#cards").innerHTML=hand.map(c=>`<span class="playing-card ${"♥♦".includes(c.s)?"red":""}">${c.label}${c.s}</span>`).join("");}
+function finish(msg){playing=false;$("#cards-result").textContent=`${msg} Pontuação: ${total()}.`;$("#hit").classList.add("hidden");$("#stand").classList.add("hidden");}
+$("#deal").onclick=()=>{hand=[card(),card()];playing=true;render();$("#cards-result").textContent=`Sua pontuação: ${total()}`;$("#hit").classList.remove("hidden");$("#stand").classList.remove("hidden");if(total()===21)finish("21!");};
+$("#hit").onclick=()=>{if(!playing)return;hand.push(card());render();if(total()>21)finish("Passou de 21.");else $("#cards-result").textContent=`Sua pontuação: ${total()}`;};
+$("#stand").onclick=()=>{if(playing)finish("Rodada encerrada.");};
 showPage("home");
-
 </script>
 </body>
 </html>
